@@ -145,11 +145,11 @@
             box-shadow: 0 0 15px rgba(255,255,255,0.6);
         }
 
-        #link-projects { top: 33.2%; left: 24%; }    /* middle of the laptop screen */
-        #link-github { top: 31.7%; left: 64.9%; }    /* inside the cat bed */
-        #link-resume { top: 42.8%; left: 70.5%; }    /* nightstand drawers */
-        #link-contact { top: 79.8%; left: 67.8%; }   /* phone */
-        #link-boxes { top: 61.7%; left: 81.3%; }     /* boxes, info only */
+        #link-projects { top: 32.5%; left: 17.1%; }    /* middle of the laptop screen */
+        #link-github { top: 51.7%; left: 57.5%; }    /* inside the cat bed */
+        #link-resume { top: 54.5%; left: 64.5%; }    /* nightstand drawers */
+        #link-contact { top: 75.0%; left: 67.5%; }   /* phone */
+        #link-boxes { top: 78.7%; left: 80.0%; }     /* boxes, info only */
 
         /* info-only points: no click, label on hover/focus */
         .hotspot.info { cursor: default; }
@@ -790,7 +790,7 @@
     <!-- layout-wrapper acts as the scroll container on mobile -->
     <div class="layout-wrapper" id="content-wrapper">
         <div class="image-container">
-            <img src="bg.jpg?v=3" alt="Workspace Portfolio" class="portfolio-image" id="main-bg">
+            <img src="bg.jpg?v=4" alt="Workspace Portfolio" class="portfolio-image" id="main-bg">
 
             <!-- Laptop: projects terminal -->
             <a href="#" class="hotspot" id="link-projects" onclick="openProjectsModal(event)">
@@ -1294,8 +1294,7 @@
             en: { file: 'resume.pdf', name: 'azmi_resume.pdf', dl: 'Azmi-Bousedra-Resume.pdf', label: 'Résumé' },
             fr: { file: 'resume_fr.pdf', name: 'azmi_cv_fr.pdf', dl: 'Azmi-Bousedra-CV.pdf', label: 'CV (français)' },
         };
-        const savedLang = (() => { try { return localStorage.getItem('resume-lang'); } catch { return null; } })();
-        pdf.lang = RESUMES[savedLang] ? savedLang : (/^fr/i.test(navigator.language || '') ? 'fr' : 'en');
+        pdf.lang = 'en'; // English by default, FR is a manual toggle
         pdf.docs = {};
 
         function pdfLib() {
@@ -1356,7 +1355,6 @@
             const prev = pdf.lang;
             pdf.lang = lang;
             applyLangUI(lang, true);
-            try { localStorage.setItem('resume-lang', lang); } catch {}
             if (resumeWindow.classList.contains('fallback')) {
                 document.getElementById('resume-frame').src = RESUMES[lang].file + '#toolbar=0&navpanes=0&view=Fit';
                 return;
