@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Azmi</title>
     <style>
         :root {
@@ -435,6 +435,8 @@
         @media (max-width: 768px), (aspect-ratio < 5/3) {
             /* 1. Setup Scroll Container */
             .layout-wrapper {
+                position: fixed; /* fill the whole screen so the image shows behind Safari's translucent bars */
+                inset: 0;
                 width: 100%;
                 height: 100%;
                 overflow-x: auto; /* Enable native horizontal scroll here */
@@ -453,7 +455,7 @@
                 top: 0;
                 left: 0;
                 transform: none;
-                height: 100vh;
+                height: 100%;
                 width: auto; /* Allow width to expand naturally */
                 transition: none; 
             }
