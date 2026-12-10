@@ -177,8 +177,8 @@
         .modal-overlay.open .ios-card { transform: none; opacity: 1; }
         .ios-top { display: flex; justify-content: space-between; align-items: center; font-size: 17px; color: #0a84ff; margin-bottom: 14px; }
         .ios-top button { all: unset; cursor: pointer; font-weight: 600; color: #0a84ff; }
-        .ios-avatar { width: 96px; height: 96px; margin: 0 auto 12px; border-radius: 50%; display: grid; place-items: center;
-            background: linear-gradient(180deg, #a5abb7, #828793); font-size: 40px; font-weight: 500; letter-spacing: 1px; }
+        .ios-avatar { width: 96px; height: 96px; margin: 0 auto 12px; border-radius: 50%; display: block;
+            object-fit: cover; background: #e8fcfd; }
         .ios-name { text-align: center; font-size: 28px; font-weight: 600; margin: 0; letter-spacing: -.3px; color: #fff; opacity: 1; }
         .ios-sub { text-align: center; color: rgba(235,235,245,.6); font-size: 15px; margin: 4px 0 18px; }
         .ios-actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
@@ -847,7 +847,7 @@
     <div id="contact-modal" class="modal-overlay" onclick="closeContactModal(event)">
         <div class="ios-card" role="dialog" aria-modal="true" aria-labelledby="ios-name" onclick="event.stopPropagation()">
             <div class="ios-top"><span aria-hidden="true">‹ Contacts</span><button onclick="closeContactModal()">Done</button></div>
-            <div class="ios-avatar" aria-hidden="true">AB</div>
+            <img class="ios-avatar" src="gh.png" alt="Azmi Bousedra">
             <h3 class="ios-name" id="ios-name">Azmi Bousedra</h3>
             <p class="ios-sub">Software Engineering · Concordia</p>
             <div class="ios-actions">
