@@ -436,23 +436,20 @@
         /* ------- MOBILE MODE OVERRIDES (Native Horizontal Scroll) ------- */
         /* below 5:3 the centered crop would cut off the outer dots (laptop / boxes), so scroll instead */
         @media (max-width: 768px), (aspect-ratio < 5/3) {
-            /* 1. Setup Scroll Container */
-            .layout-wrapper {
-                position: fixed; /* fill the whole screen so the image shows behind Safari's translucent bars */
-                inset: 0 0 auto 0;
-                width: 100%;
-                height: 100vh;
-                height: 100lvh; /* large viewport: extends under Safari's collapsed/translucent bars */
-                overflow-x: auto; /* Enable native horizontal scroll here */
+            /* 1. The page itself scrolls sideways: iOS 26 Safari only draws content under its
+               glass bars for the root scroller (a fixed container gets tinted bars instead) */
+            html {
+                background-color: #5c4330; /* image edge colour, only seen if a bar is ever solid */
+                overflow-x: auto;
                 overflow-y: hidden;
-                -webkit-overflow-scrolling: touch; /* Smooth scroll on iOS */
-                pointer-events: auto;
             }
+            body { overflow: visible; }
 
-            /* Remove scroll from body to avoid double scrollbars */
-            html, body {
-                background-color: #5c4330; /* matches the image's edge colour if a bar ever shows */
-                overflow: hidden; 
+            .layout-wrapper {
+                width: max-content;
+                height: 100vh;
+                height: 100lvh; /* large viewport: reaches under the status bar and toolbar */
+                overflow: visible;
             }
 
             .image-container {
@@ -1623,10 +1620,10 @@
 
         // --- SCROLL MODE: start on the dots, not the suitcase (centered if they fit, else laptop first) ---
         // shortcut: runs once on load, not on rotate/resize
-        const wrap = document.getElementById('content-wrapper');
-        if (getComputedStyle(wrap).overflowX === 'auto') {
-            const sw = wrap.scrollWidth, cw = wrap.clientWidth; // dots span 23.6% (laptop) .. 80.9% (boxes)
-            wrap.scrollLeft = (0.809 - 0.236) * sw <= cw ? 0.5225 * sw - cw / 2 : 0.236 * sw - 60;
+        if (matchMedia('(max-width: 768px), (aspect-ratio < 5/3)').matches) {
+            const page = document.scrollingElement;
+            const sw = page.scrollWidth, cw = innerWidth; // dots span 17.1% (laptop) .. 80% (boxes)
+            page.scrollLeft = (0.80 - 0.171) * sw <= cw ? 0.4855 * sw - cw / 2 : 0.171 * sw - 60;
         }
 
         // --- MOUSE PARALLAX (desktop only) ---
